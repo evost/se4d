@@ -1,0 +1,805 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тебе сюда, если грустно ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --pink: #f5dce7;
+  --light: #fff8fb;
+  --dark: #704b5c;
+  --muted: #a98294;
+  --accent: #d98eae;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--light);
+  color: var(--dark);
+  font-family: 'Comfortaa', sans-serif;
+  overflow-x: hidden;
+}
+
+button { font-family: inherit; }
+
+.container {
+  width: min(900px, 92%);
+  margin: auto;
+}
+
+.hero {
+  min-height: 430px;
+  padding: 75px 20px 55px;
+  text-align: center;
+  background:
+    linear-gradient(rgba(255,248,251,.25),rgba(255,248,251,.85)),
+    url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1600')
+    center/cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero .small {
+  letter-spacing: 4px;
+  font-size: 10px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 7vw, 66px);
+  font-weight: 500;
+  margin: 0;
+}
+
+.hero p {
+  max-width: 430px;
+  line-height: 1.8;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+.heart {
+  font-size: 30px;
+  margin-top: 18px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.2); }
+}
+
+section {
+  padding: 65px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 12px;
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 500;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+.moods {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.mood {
+  border: 1px solid #f0dce5;
+  background: white;
+  padding: 24px 10px;
+  border-radius: 17px;
+  cursor: pointer;
+  color: var(--dark);
+  transition: .25s;
+  font-size: 12px;
+}
+
+.mood:hover {
+  background: #f9e9f0;
+  transform: translateY(-4px);
+}
+
+.mood span {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.result {
+  display: none;
+  margin-top: 25px;
+  background: #f9e9f0;
+  padding: 28px;
+  border-radius: 18px;
+  text-align: center;
+  line-height: 1.9;
+  font-size: 13px;
+  animation: appear .4s;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  padding: 23px 17px;
+  border-radius: 17px;
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid #f3e3ea;
+  transition: .25s;
+  min-height: 145px;
+}
+
+.card:hover {
+  transform: rotate(-1deg) scale(1.02);
+  background: #fff0f5;
+}
+
+.card .emoji {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.memory {
+  background: #f9eaf1;
+  padding: 55px 25px;
+  border-radius: 25px;
+  text-align: center;
+}
+
+.memory-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-style: italic;
+  line-height: 1.6;
+  margin: 20px auto;
+  max-width: 600px;
+}
+
+.main-button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 15px 27px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: .2s;
+}
+
+.main-button:hover {
+  background: #c7789a;
+  transform: scale(1.04);
+}
+
+.generator {
+  background: white;
+  border: 1px solid #f0dce5;
+  border-radius: 22px;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.task {
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.8;
+  font-size: 14px;
+  padding: 15px;
+}
+
+.task .emoji { font-size: 38px; }
+
+.letter {
+  background: #fff;
+  padding: 35px;
+  border-radius: 5px;
+  box-shadow: 0 5px 25px #704b5c12;
+  line-height: 2;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  text-align: left;
+}
+
+.letter-button {
+  display: block;
+  margin: 25px auto 0;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 13px;
+  background: var(--pink);
+}
+
+.gallery-note {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 15px;
+  line-height: 1.8;
+}
+
+footer {
+  padding: 45px 20px;
+  text-align: center;
+  background: #f7e6ed;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+}
+
+footer small {
+  display: block;
+  font-family: 'Comfortaa', sans-serif;
+  font-size: 10px;
+  margin-top: 15px;
+  color: var(--muted);
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #49313f99;
+  z-index: 10;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: #fff8fb;
+  padding: 35px;
+  border-radius: 20px;
+  max-width: 430px;
+  width: 100%;
+  text-align: center;
+  line-height: 1.9;
+  animation: appear .3s;
+}
+
+.close {
+  margin-top: 20px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+@media(max-width:600px) {
+  .moods { grid-template-columns: repeat(2,1fr); }
+  .cards { grid-template-columns: repeat(2,1fr); }
+  .gallery { grid-template-columns: repeat(2,1fr); }
+  section { padding: 45px 0; }
+  .hero { min-height: 370px; }
+  .letter { padding: 24px; }
+}
+/* ---------- Карусель ---------- */
+.carousel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.carousel-viewport {
+  flex: 1;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.carousel-track {
+  display: flex;
+  transition: transform .45s ease;
+  will-change: transform;
+}
+.carousel-slide {
+  flex: 0 0 100%;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 18px;
+}
+.carousel-slide img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s;
+  background: var(--pink);
+}
+.carousel-slide:hover img { transform: scale(1.05); }
+
+.play-badge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  color: #fff;
+  background: rgba(112, 75, 92, .28);
+  transition: .25s;
+  text-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+.carousel-slide:hover .play-badge { background: rgba(112, 75, 92, .5); }
+
+.carousel-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #f0dce5;
+  background: #fff;
+  color: var(--dark);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: .2s;
+}
+.carousel-btn:hover {
+  background: #f9e9f0;
+  transform: scale(1.08);
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: #e8cfdb;
+  cursor: pointer;
+  padding: 0;
+  transition: .25s;
+}
+.carousel-dot.active {
+  background: var(--accent);
+  transform: scale(1.35);
+}
+
+/* ---------- YouTube-модалка ---------- */
+.video-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #1a0f15cc;
+  z-index: 20;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.video-modal-content {
+  position: relative;
+  width: min(900px, 100%);
+  animation: appear .3s;
+}
+.video-wrap {
+  position: relative;
+  padding-top: 56.25%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+}
+.video-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-close {
+  position: absolute;
+  top: -42px;
+  right: 0;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 600px) {
+  .carousel-btn { width: 34px; height: 34px; font-size: 18px; }
+  .play-badge { font-size: 32px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="small">A LITTLE PLACE FOR YOU · SPECIAL EDITION</div>
+  <h1>Тебе сюда,<br>если грустно ♡</h1>
+  <p>Маленькое место, где всегда можно немного выдохнуть, улыбнуться и вспомнить, как много хорошего впереди.</p>
+  <div class="heart">♡</div>
+</header>
+
+<main class="container">
+
+<!-- НАСТРОЕНИЕ -->
+
+<section>
+  <h2 class="section-title">Что у тебя сегодня?</h2>
+  <p class="subtitle">Выбери то, что больше похоже на твоё настроение</p>
+
+  <div class="moods">
+    <button class="mood" onclick="showMood(0)"><span>☁️</span>Мне грустно</button>
+    <button class="mood" onclick="showMood(1)"><span>😤</span>Я злюсь</button>
+    <button class="mood" onclick="showMood(2)"><span>🥺</span>Мне одиноко</button>
+    <button class="mood" onclick="showMood(3)"><span>😵‍💫</span>Я устала</button>
+    <button class="mood" onclick="showMood(4)"><span>🫠</span>Всё надоело</button>
+    <button class="mood" onclick="showMood(5)"><span>💗</span>Хочу поддержки</button>
+  </div>
+
+  <div class="result" id="moodResult"></div>
+</section>
+
+<!-- МАЛЕНЬКИЕ РАДОСТИ -->
+
+<section>
+  <h2 class="section-title">Маленькие напоминания</h2>
+  <p class="subtitle">Иногда нам просто нужно услышать что-то хорошее</p>
+
+  <div class="cards">
+    <div class="card" onclick="openCard(0)">
+      <div class="emoji">🌷</div>
+      <p>Ты не обязана всё успевать</p>
+    </div>
+    <div class="card" onclick="openCard(1)">
+      <div class="emoji">☀️</div>
+      <p>Плохой день — не плохая жизнь</p>
+    </div>
+    <div class="card" onclick="openCard(2)">
+      <div class="emoji">🦋</div>
+      <p>Ты уже многого добилась</p>
+    </div>
+    <div class="card" onclick="openCard(3)">
+      <div class="emoji">🧸</div>
+      <p>Тебе можно отдыхать</p>
+    </div>
+    <div class="card" onclick="openCard(4)">
+      <div class="emoji">⭐</div>
+      <p>Ошибки — это часть пути</p>
+    </div>
+    <div class="card" onclick="openCard(5)">
+      <div class="emoji">💌</div>
+      <p>Ты очень сильно любима</p>
+    </div>
+  </div>
+</section>
+
+<!-- ГЕНЕРАТОР -->
+
+<section>
+  <h2 class="section-title">Таблетка счастья</h2>
+  <p class="subtitle">Получить случайное задание для улучшения настроения</p>
+
+  <div class="generator">
+    <div class="task" id="task">
+      <div class="emoji">🎁</div>
+      <div>Кажется, для тебя кое-что приготовили...</div>
+    </div>
+    <button class="main-button" onclick="newTask()">Получить задание ✨</button>
+  </div>
+</section>
+
+<!-- ЭКСТРЕННАЯ ПОМОЩЬ -->
+
+<section>
+  <h2 class="section-title">План спасения</h2>
+  <p class="subtitle">Небольшая инструкция по возвращению к жизни</p>
+
+  <div class="memory" style="text-align:left">
+    <div id="checklist" style="line-height:3;font-size:13px">
+      <label><input type="checkbox"> Выпить вкусный чай</label><br>
+      <label><input type="checkbox"> Умыться или принять душ</label><br>
+      <label><input type="checkbox"> Надеть самую уютную одежду</label><br>
+      <label><input type="checkbox"> Съесть что-нибудь вкусное</label><br>
+      <label><input type="checkbox"> Включить любимую музыку</label><br>
+      <label><input type="checkbox"> Обнять гуся-обнимуся</label><br>
+      <label><input type="checkbox"> Написать кому-нибудь близкому</label><br>
+      <label><input type="checkbox"> Разрешить себе ничего не делать</label>
+    </div>
+    <p style="text-align:center;font-size:12px;margin-top:20px">
+      Даже один выполненный пункт — уже хорошо ♡
+    </p>
+  </div>
+</section>
+
+<!-- ВОСПОМИНАНИЯ -->
+<iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+<section>
+  <h2 class="section-title">Хочешь улыбнуться и окунуться в прошлое?</h2>
+  <p class="subtitle">Нажми на фото — откроется видео-воспоминание</p>
+
+  <div class="carousel">
+    <button class="carousel-btn" onclick="moveSlide(-1)" aria-label="Предыдущее">‹</button>
+
+    <div class="carousel-viewport">
+      <div class="carousel-track" id="carouselTrack">
+        <!-- Замените src на свои фото, а ссылку в openVideo — на нужное видео -->
+        <div class="carousel-slide" onclick="openVideo('https://youtu.be/dQw4w9WgXcQ')">
+          <img src="https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=800" alt="Воспоминание 1">
+          <div class="play-badge">▶</div>
+        </div>
+        <div class="carousel-slide" onclick="openVideo('https://youtu.be/dQw4w9WgXcQ')">
+          <img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=800" alt="Воспоминание 2">
+          <div class="play-badge">▶</div>
+        </div>
+        <div class="carousel-slide" onclick="openVideo('https://youtu.be/dQw4w9WgXcQ')">
+          <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800" alt="Воспоминание 3">
+          <div class="play-badge">▶</div>
+        </div>
+        <div class="carousel-slide" onclick="openVideo('https://youtu.be/dQw4w9WgXcQ')">
+          <img src="https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=800" alt="Воспоминание 4">
+          <div class="play-badge">▶</div>
+        </div>
+        <div class="carousel-slide" onclick="openVideo('https://youtu.be/dQw4w9WgXcQ')">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800" alt="Воспоминание 5">
+          <div class="play-badge">▶</div>
+        </div>
+        <div class="carousel-slide" onclick="openVideo('https://youtu.be/dQw4w9WgXcQ')">
+          <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=800" alt="Воспоминание 6">
+          <div class="play-badge">▶</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-btn" onclick="moveSlide(1)" aria-label="Следующее">›</button>
+  </div>
+
+  <div class="carousel-dots" id="carouselDots"></div>
+  <p class="gallery-note">Это лишь часть твоей жизни, будет ещё много весёлого!</p>
+</section>
+
+<!-- Модалка для YouTube -->
+<div class="video-modal" id="videoModal" onclick="if(event.target===this)closeVideo()">
+  <div class="video-modal-content">
+    <button class="video-close" onclick="closeVideo()" aria-label="Закрыть">×</button>
+    <div class="video-wrap">
+      <iframe id="videoFrame" src="" title="YouTube video"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ПИСЬМО -->
+
+<section>
+  <h2 class="section-title">Для тебя ♡</h2>
+  <p class="subtitle">Есть кое-что, что мы хотим тебе сказать</p>
+
+  <div class="memory">
+    <div style="font-size:35px">💌</div>
+    <p>Одно маленькое письмо, которое можно открывать столько раз, сколько захочется</p>
+    <button class="main-button" onclick="openLetter()">Открыть письмо</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Ты — наше любимое чудо ♡
+  <small>MADE WITH LOVE · SPECIAL EDITION FOR DARINA</small>
+</footer>
+
+<!-- ВСПЛЫВАЮЩИЕ ОКНА -->
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-content">
+    <div style="font-size:32px" id="modalEmoji">💗</div>
+    <h2 id="modalTitle" style="font-family:'Playfair Display',serif;font-weight:500"></h2>
+    <p id="modalText"></p>
+    <button class="close" onclick="closeModal()">Закрыть ♡</button>
+  </div>
+</div>
+
+<script>
+
+const moods = [
+  ["Иногда грустить — это нормально. Не нужно заставлять себя улыбаться. Сделай себе что-нибудь приятное, завернись в плед и помни: это чувство обязательно изменится. ♡"],
+  ["Можно злиться, расстраиваться и быть недовольной. Не держи всё в себе. Выдохни, дай себе время и не принимай важных решений на эмоциях."],
+  ["Ты никогда не бываешь по-настоящему одна. Есть люди, которым ты очень дорога. Напиши кому-нибудь, позвони или просто попроси обнимашку."],
+  ["Срочно отменяем все подвиги! Сегодня можно отдыхать, спать, смотреть сериалы и ничего не успевать. Ты заслужила передышку."],
+  ["Необязательно любить каждый день своей жизни. Иногда достаточно просто прожить его. Завтра будет новая попытка."],
+  ["Лови виртуальные обнимашки! Ты чудесная, интересная, талантливая и очень любимая. И пусть сегодня тебе об этом кто-нибудь напомнит. 💗"]
+];
+
+function showMood(i) {
+  const box = document.getElementById('moodResult');
+  box.innerHTML = moods[i];
+  box.style.display = 'block';
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+const reminders = [
+  ["🌷","Ты не обязана всё успевать","Ты не робот и не список задач. Иногда лучший результат дня — это то, что ты позаботилась о себе."],
+  ["☀️","Плохой день — не плохая жизнь","Даже за самыми пасмурными днями обязательно приходит солнце."],
+  ["🦋","Ты уже многого добилась","Вспомни, сколько всего ты попробовала, чему научилась и через что прошла."],
+  ["🧸","Тебе можно отдыхать","Отдых не нужно заслуживать. Он тебе необходим просто потому, что ты человек."],
+  ["⭐","Ошибки — часть пути","Неудача не делает тебя хуже. Она просто означает, что ты пробуешь."],
+  ["💌","Ты очень сильно любима","Независимо от того, какой сегодня день, ты всегда остаёшься очень важным человеком для нас."]
+];
+
+function openCard(i) {
+  showModal(reminders[i][0],reminders[i][1],reminders[i][2]);
+}
+
+const tasks = [
+  ["🧸","Обними гуся-обнимуся. Он специалист по сложным ситуациям."],
+  ["🍰","Найди что-нибудь вкусненькое. Сегодня это обязательная программа."],
+  ["🎧","Включи песню, под которую хочется жить эту жизнь на полную."],
+  ["📸","Найди пять фотографий, которые заставляют тебя улыбаться."],
+  ["🌷","Порадуй себя маленькой приятностью."],
+  ["💌","Напиши человеку, по которому соскучилась."],
+  ["✨","Вспомни одну свою маленькую победу за последнее время."],
+  ["🛁","Устрой себе уютный вечер. Сегодня никаких подвигов."],
+  ["🦢","Срочно требуется обнимашка. Желательно очень большая."],
+  ["🎬","Посмотри любимый мультфильм или фильм из детства."],
+  ["🚶","Выйди на небольшую прогулку и найди три красивые вещи вокруг."],
+  ["🎨","Нарисуй что-нибудь, даже если ты не умеешь рисовать."]
+];
+
+let previousTask = -1;
+
+function newTask() {
+  let index;
+  do {
+    index = Math.floor(Math.random()*tasks.length);
+  } while(index === previousTask);
+  previousTask = index;
+
+  document.getElementById('task').innerHTML =
+    `<div class="emoji">${tasks[index][0]}</div>
+     <div>${tasks[index][1]}</div>`;
+}
+
+function showModal(emoji,title,text) {
+  document.getElementById('modalEmoji').textContent = emoji;
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalText').textContent = text;
+  document.getElementById('modal').style.display = 'flex';
+}
+
+function closeModal() {
+  document.getElementById('modal').style.display = 'none';
+}
+
+function openLetter() {
+  showModal(
+    "💌",
+    "Дорогая Дарина!",
+    "Если ты читаешь это письмо, возможно, сегодня не самый лучший день. Но я хочу, чтобы ты знала: тебе необязательно всегда быть счастливой, сильной и улыбаться. Впереди столько всего интересного! Новые города, знакомства, путешествия, открытия и мечты. Не торопи себя, не ругай за ошибки и не забывай радоваться мелочам. А если вдруг станет совсем грустно — помни, что тебя очень любят. И это не зависит от оценок, достижений, внешности или настроения. Обнимаем крепко-крепко! ♡"
+  );
+}
+/* ---------- КАРУСЕЛЬ ---------- */
+let currentSlide = 0;
+const track = document.getElementById('carouselTrack');
+const slides = track.querySelectorAll('.carousel-slide');
+const dotsContainer = document.getElementById('carouselDots');
+
+slides.forEach((_, i) => {
+  const dot = document.createElement('button');
+  dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+  dot.setAttribute('aria-label', `Слайд ${i + 1}`);
+  dot.onclick = () => goToSlide(i);
+  dotsContainer.appendChild(dot);
+});
+
+function goToSlide(i) {
+  currentSlide = (i + slides.length) % slides.length;
+  track.style.transform = `translateX(-${currentSlide * 100}%)`;
+  dotsContainer.querySelectorAll('.carousel-dot').forEach((d, idx) => {
+    d.classList.toggle('active', idx === currentSlide);
+  });
+}
+
+function moveSlide(dir) {
+  goToSlide(currentSlide + dir);
+}
+
+/* Свайп на тач-устройствах */
+let touchStartX = 0;
+track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+track.addEventListener('touchend', e => {
+  const diff = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(diff) > 50) moveSlide(diff < 0 ? 1 : -1);
+}, { passive: true });
+
+/* Автопрокрутка (уберите, если не нужна) */
+setInterval(() => {
+  if (!document.getElementById('videoModal').matches(':scope[style*="flex"]')) {
+    moveSlide(1);
+  }
+}, 7000);
+
+/* ---------- YOUTUBE ---------- */
+function getYouTubeId(url) {
+  const m = url.match(
+    /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/))([\w-]{11})/
+  );
+  return m ? m[1] : null;
+}
+
+function openVideo(url) {
+  const id = getYouTubeId(url);
+  if (!id) {
+    alert('Не удалось распознать ссылку на YouTube');
+    return;
+  }
+  document.getElementById('videoFrame').src =
+    `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+  document.getElementById('videoModal').style.display = 'flex';
+}
+
+function closeVideo() {
+  document.getElementById('videoFrame').src = '';
+  document.getElementById('videoModal').style.display = 'none';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeVideo();
+});
+</script>
+
+</body>
+</html>
