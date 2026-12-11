@@ -324,6 +324,8 @@ footer small {
 }
 /* ---------- Карусель ---------- */
 .carousel {
+  width: min(500px, 92%);
+  margin: 0 auto;              /* ← вот это */
   display: flex;
   align-items: center;
   gap: 10px;
@@ -347,7 +349,7 @@ footer small {
 }
 .carousel-slide img {
   width: 100%;
-  aspect-ratio: 16 / 16;
+  aspect-ratio: 9 / 16;
   object-fit: cover;
   display: block;
   transition: transform .4s;
@@ -424,12 +426,12 @@ footer small {
 }
 .video-modal-content {
   position: relative;
-  width: min(900px, 100%);
+  width: min(500px, 100%);
   animation: appear .3s;
 }
 .video-wrap {
   position: relative;
-  padding-top: 100%;
+  padding-top: 178%;
   border-radius: 14px;
   overflow: hidden;
   background: #000;
